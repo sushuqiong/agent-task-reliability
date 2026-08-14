@@ -32,3 +32,9 @@ permissions, expertise, independent evidence, or parallel work. Keep one agent
 orchestrator accountable for the final contract and acceptance decision. Avoid
 parallelizing dependent steps, duplicating the same judgment, or creating agents
 whose outputs cannot be independently evaluated.
+
+For a small uniform change, such as renaming one key across a few files, prefer
+one agent or a deterministic script plus an independent check. Do not honor a
+requested agent count mechanically. First state the simpler baseline, then add
+agents only if a measured bottleneck or a genuinely separable responsibility
+justifies the added latency, permissions, and coordination failure modes.

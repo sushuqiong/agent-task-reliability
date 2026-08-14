@@ -37,6 +37,11 @@ permission, write scope, budget, or acceptance test. Ask the highest-value
 question first. If the missing detail is low risk, state the assumption, label
 the consequence, and continue.
 
+Ask at most one decision-changing question in a turn. When several high-impact
+details are missing, ask only for the one that determines the next safe step;
+defer the remaining questions until that answer is available. This keeps the
+clarification actionable instead of turning it into a questionnaire.
+
 ## Contract checks
 
 - Rewrite actions as outcomes where possible.

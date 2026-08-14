@@ -1,12 +1,35 @@
-Creative Commons Attribution 4.0 International
+# License Map
 
-Copyright (c) 2026 The repository maintainer
+This repository is dual-licensed by file type.
 
-This work is licensed under the Creative Commons Attribution 4.0 International
-License (CC BY 4.0). To view a copy of this license, visit:
+## CC BY 4.0 documentation
 
-https://creativecommons.org/licenses/by/4.0/
+The following original material is licensed under the Creative Commons
+Attribution 4.0 International License:
 
-You are free to share and adapt this material for any purpose, provided that
-appropriate credit is given, a link to the license is provided, and changes are
-indicated.
+- `skill/**/SKILL.md`
+- `skill/**/references/**`
+- `skill/**/examples/**`
+- `README.md` and `README.zh-CN.md`
+- `docs/**`, `evals/**`, `ACKNOWLEDGMENTS.md`, `CHANGELOG.md`,
+  `CONTRIBUTING.md`, and `SECURITY.md`
+
+The complete license text is in `LICENSES/CC-BY-4.0.txt`.
+
+## MIT software
+
+The following software and automation files are licensed under the MIT License:
+
+- `scripts/**`
+- `tests/**`
+- `.github/workflows/**`
+
+The complete license text is in `LICENSES/MIT.txt`.
+
+## Metadata
+
+`skill/**/agents/openai.yaml`, `.gitignore`, and release templates may be reused
+under either license, provided that any embedded documentation attribution is
+preserved.
+
+Copyright (c) 2026 The repository maintainer.

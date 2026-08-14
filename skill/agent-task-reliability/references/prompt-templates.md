@@ -48,3 +48,15 @@ Added costs: [tokens, latency, maintenance, permissions]
 Test cases: [representative cases]
 Decision: adopt / defer / reject
 ```
+
+## Task receipt
+
+```text
+Mode: Lite / Standard / High-impact
+Goal: [outcome]
+Verified result and evidence: [fresh checks and observed result]
+Real artifacts or external state: [what was reopened or inspected]
+Unfinished or unverified: [bounded gaps]
+Permissions and approvals: [used, granted, or still required]
+Stop reason or next action: [why work stopped]
+```
