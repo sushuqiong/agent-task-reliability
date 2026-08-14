@@ -1,0 +1,7 @@
+interface:
+  display_name: "Agent Task Reliability"
+  short_description: "Make multi-step agent work verifiable and recoverable"
+  default_prompt: "Use $agent-task-reliability to plan and execute this task with explicit evidence, permissions, and recovery checks."
+  brand_color: "#1769E0"
+policy:
+  allow_implicit_invocation: true
