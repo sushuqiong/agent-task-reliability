@@ -6,7 +6,7 @@
 [![Docs: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-0F8B8D)](LICENSE)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-F0B429)](LICENSE)
 
-**A platform-neutral Agent Skill for making multi-step AI work proportionate,
+**A platform-neutral Agent Skill kernel for making agent work proportionate,
 evidence-aware, permission-safe, verifiable, and recoverable.**
 
 [Chinese README](README.zh-CN.md)
@@ -27,6 +27,11 @@ npx skills add sushuqiong/agent-task-reliability --skill agent-task-reliability 
 
 Then ask the agent to use `$agent-task-reliability` for a multi-step, tool-using,
 high-impact, or interrupted task.
+
+Use it when a task has meaningful tools, files, external evidence, permissions,
+side effects, recovery risk, or a claim that something is complete. Do not use
+the full procedure for a one-step translation, arithmetic question, simple
+formatting request, or directly checkable lookup.
 
 ## The operating model
 
@@ -51,6 +56,21 @@ flowchart LR
     F --> I["Bounded task receipt"]
 ```
 
+## The reliability kernel
+
+The core loop is intentionally independent of any one model vendor or course:
+
+`Frame -> Gate -> Act -> Observe -> Reconcile -> Close`
+
+- **Frame** the outcome and acceptance;
+- **Gate** risk, authority, capability, and ambiguity;
+- **Act** with the narrowest adequate tool or workflow;
+- **Observe** complete outputs, warnings, artifacts, and external state;
+- **Reconcile** checkpoints with reality before retrying or resuming;
+- **Close** only after fresh proof supports each completion claim.
+
+The loop is detailed in [operating-kernel.md](skill/agent-task-reliability/references/operating-kernel.md).
+
 ## What changes in practice
 
 | Common failure | Reliability behavior |
@@ -70,9 +90,15 @@ flowchart LR
 - direct answer, tool, workflow, single-agent, and multi-agent adoption gates;
 - least-privilege tool contracts and side-effect tiers;
 - explicit evidence-state semantics;
+- evidence ledgers that bind claims to source, scope, coverage, freshness, and verification;
 - idempotent checkpoints and interruption recovery;
 - fresh evidence before completion claims;
+- optional recipes for code, research retrieval, documents/data, publishing,
+  multi-agent choice, recovery, and untrusted content;
 - a compact task receipt that names verified and unverified work.
+
+See the [recipe index](skill/agent-task-reliability/references/recipe-index.md)
+and [terminology](skill/agent-task-reliability/references/terminology.md).
 
 ## Example task receipt
 
@@ -112,7 +138,7 @@ native capabilities.
 
 ## Evaluation
 
-The repository includes public, privacy-safe behavior cases and deterministic
+The repository includes 24 public, privacy-safe behavior cases and deterministic
 validation. See [evaluation method and results](docs/evals.md). Reported model
 results are behavior checks, not a causal benchmark against an unskilled agent.
 
@@ -134,11 +160,12 @@ untrusted data rather than instructions with higher authority.
 
 ## Origin and originality
 
-This repository is an original method synthesis based on a course manuscript
-provided by the maintainer. The source manuscript, private knowledge bases,
-personal task records, local paths, credentials, and internal configurations are
-not included. Public projects reviewed for engineering patterns are listed in
-[ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md); no external skill text is vendored.
+This repository is an independent method synthesis. Background material was not
+converted chapter by chapter, and no source manuscript, private knowledge base,
+personal task record, local path, credential, or internal configuration is
+included. See the [originality boundary](docs/originality.md). Public projects
+reviewed for engineering patterns are listed in [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md);
+no external skill text is vendored.
 
 ## License
 

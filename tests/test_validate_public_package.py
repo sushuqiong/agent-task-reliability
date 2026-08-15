@@ -33,8 +33,10 @@ class ValidatorTests(unittest.TestCase):
 
     def test_valid_repository_passes(self) -> None:
         result = VALIDATOR.validate_repository(self.copy)
-        self.assertEqual(result["eval_cases"], 12)
-        self.assertGreaterEqual(result["skill_files"], 14)
+        self.assertEqual(result["eval_cases"], 24)
+        self.assertEqual(result["recipes"], 7)
+        self.assertEqual(result["templates"], 4)
+        self.assertGreaterEqual(result["skill_files"], 30)
 
     def test_missing_required_file_fails(self) -> None:
         (self.copy / "skill" / "agent-task-reliability" / "references" / "verification-gate.md").unlink()
@@ -67,6 +69,25 @@ class ValidatorTests(unittest.TestCase):
             encoding="utf-8",
         )
         with self.assertRaisesRegex(VALIDATOR.ValidationError, "Windows user path"):
+            VALIDATOR.validate_repository(self.copy)
+
+    def test_invalid_evidence_status_fails(self) -> None:
+        ledger = self.copy / "skill" / "agent-task-reliability" / "templates" / "evidence-ledger.json"
+        text = ledger.read_text(encoding="utf-8").replace('"status": "verified"', '"status": "invented"', 1)
+        ledger.write_text(text, encoding="utf-8")
+        with self.assertRaisesRegex(VALIDATOR.ValidationError, "evidence ledger status"):
+            VALIDATOR.validate_repository(self.copy)
+
+    def test_recipe_heading_failure(self) -> None:
+        recipe = self.copy / "skill" / "agent-task-reliability" / "recipes" / "code-change.md"
+        recipe.write_text(recipe.read_text(encoding="utf-8").replace("## Evidence", "## Notes", 1), encoding="utf-8")
+        with self.assertRaisesRegex(VALIDATOR.ValidationError, "recipe heading missing"):
+            VALIDATOR.validate_repository(self.copy)
+
+    def test_originality_marker_fails(self) -> None:
+        readme = self.copy / "README.md"
+        readme.write_text(readme.read_text(encoding="utf-8") + "\nAI_Agent高效使用课程书\n", encoding="utf-8")
+        with self.assertRaisesRegex(VALIDATOR.ValidationError, "originality/source marker"):
             VALIDATOR.validate_repository(self.copy)
 
 

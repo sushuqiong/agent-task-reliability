@@ -5,7 +5,7 @@ reviewed only to understand reusable engineering patterns such as progressive
 disclosure, explicit verification gates, persistent recovery state, open skill
 discovery, privacy scans, and repeatable tests.
 
-Projects reviewed during the v0.2.0 design audit:
+Projects reviewed during the v0.2.0 and v0.3.0 design audits:
 
 - [Anthropic Agent Skills](https://github.com/anthropics/skills): standard skill
   packaging and progressive disclosure.
@@ -29,4 +29,6 @@ preflight, and release hygiene used here:
 - [ai-product-teardown-studio](https://github.com/sushuqiong/ai-product-teardown-studio)
 
 No source skill text, private configuration, benchmark result, image, or example
-from these projects is bundled in this repository.
+from these projects is bundled in this repository. The v0.3.0 kernel and recipes
+use new wording, interfaces, and examples rather than reproducing the reviewed
+projects or the maintainer's background materials.

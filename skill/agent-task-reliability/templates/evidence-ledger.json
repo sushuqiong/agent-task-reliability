@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "claim": "",
+      "source": "",
+      "scope": "",
+      "coverage": "complete",
+      "freshness": "YYYY-MM-DD",
+      "status": "verified",
+      "verification": ""
+    }
+  ]
+}

@@ -44,6 +44,7 @@ Report these states separately:
 | Failed | The tool or process could not complete the query or action. |
 | No access | The target exists or may exist, but permission prevented verification. |
 | Unverified | A claim has not been checked against the real artifact or source. |
+| Stale | Evidence was once valid but is older than the task's declared freshness boundary. |
 
 Never turn a clean exit, HTTP response, tool success message, or model summary
 into evidence of task success without inspecting the result.

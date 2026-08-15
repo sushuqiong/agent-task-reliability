@@ -2,6 +2,16 @@
 
 All notable public changes are recorded here.
 
+## Unreleased
+
+### Planned for v0.3.0
+
+- Independent Frame-Gate-Act-Observe-Reconcile-Close reliability kernel.
+- Optional recipes for code, research retrieval, documents/data, publishing,
+  multi-agent choice, interrupted recovery, and untrusted content.
+- Evidence ledger, approval, checkpoint, and receipt templates.
+- Expanded structural validation and 24 privacy-safe behavior cases.
+
 ## 0.2.0 - 2026-08-15
 
 ### Added

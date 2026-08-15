@@ -1,7 +1,7 @@
 interface:
   display_name: "Agent Task Reliability"
   short_description: "Run agent work with proportionate reliability gates"
-  default_prompt: "Use $agent-task-reliability to choose a proportionate mode, execute this task, and verify the real result before reporting completion."
+  default_prompt: "Use $agent-task-reliability to choose a proportionate mode, run the Frame-Gate-Act-Observe-Reconcile-Close loop when needed, and verify the real result before reporting completion."
   brand_color: "#1769E0"
 policy:
   allow_implicit_invocation: true

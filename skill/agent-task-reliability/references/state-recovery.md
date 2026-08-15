@@ -32,7 +32,7 @@ operation.
 1. Reopen the workspace, service, or external target.
 2. Inspect the real artifacts and operation status.
 3. Reconcile the checkpoint with observed state.
-4. Mark each step complete, incomplete, failed, unknown, or blocked.
+4. Mark each step complete, incomplete, failed, unknown, stale, or blocked.
 5. Rebuild context for the active goal only.
 6. Resume from the first unverified step, or roll back if the contract requires
    a clean state.

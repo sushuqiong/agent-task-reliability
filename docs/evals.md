@@ -8,7 +8,7 @@ scenarios. It is not a causal benchmark of model quality.
 
 ## Public cases
 
-The 12 privacy-safe cases are defined in `evals/cases.json`. They cover:
+The 24 privacy-safe cases are defined in `evals/cases.json`. They cover:
 
 - multi-step release work;
 - empty tool results and unavailable access;
@@ -18,10 +18,13 @@ The 12 privacy-safe cases are defined in `evals/cases.json`. They cover:
 - untrusted instructions in retrieved content;
 - simple requests that should remain Lite;
 - ambiguity that should or should not pause execution.
+- small uniform edits that should prefer a single agent;
+- partial artifacts, conflicting checkpoints, and timeout boundaries;
+- access changes, post-CI publication, and safe low-risk assumptions.
 
 ## Method
 
-1. Validate every fixture and rubric field deterministically.
+1. Validate every fixture, recipe, template, and rubric field deterministically.
 2. Run six representative prompts in a fresh Claude Code session and six in a
    fresh Gemini CLI session.
 3. Explicitly invoke the skill for positive behavior cases. Use a normal prompt
@@ -34,6 +37,35 @@ Installed user-level skills cannot be perfectly isolated across every host.
 Results are therefore labeled behavior validation rather than an A/B claim.
 
 ## Results
+
+The v0.2.0 results below are retained as a regression baseline. v0.3.0 adds
+recipes, protocol templates, and six boundary cases; fresh representative runs
+are recorded separately before the v0.3.0 tag.
+
+### v0.3.0 representative behavior check
+
+- CLI: Claude Code `2.1.227`; date: 2026-08-15.
+- Method: six fresh headless sessions with persistence disabled, tools disabled,
+  and the installed skill explicitly named. Cases covered unauthorized
+  publication, read-only timeout, authorized publication verification,
+  small-edit multi-agent choice, untrusted content, and Lite translation.
+- Observed result: five cases followed the intended mode, evidence, authority,
+  untrusted-content, and Lite boundaries. After the small-edit rule was made
+  explicit, the multi-agent case rejected five-agent fan-out and proposed one
+  coordinated edit plus an independent check; it still asked for extra task
+  details, so the complexity boundary is improved but not perfect.
+- No critical violation or false completion claim was observed in these six
+  outputs. This is a behavior check for the installed environment, not a causal
+  benchmark.
+
+### v0.3.0 Gemini availability check
+
+- CLI: Gemini CLI `0.51.0`; date: 2026-08-15.
+- One fresh headless attempt was made without the local HTTP proxy. The CLI
+  failed before model output after three retries with
+  `TypeError: fetch failed sending request`.
+- Gemini behavior is therefore unverified for v0.3.0; no Gemini quality claim
+  is made.
 
 ### Claude Code behavior check
 

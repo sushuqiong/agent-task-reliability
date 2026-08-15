@@ -15,8 +15,13 @@ SKILL_REL = Path("skill") / "agent-task-reliability"
 EXPECTED_SKILL_FILES = {
     "SKILL.md",
     "agents/openai.yaml",
+    "references/authorization-and-replay.md",
+    "references/evidence-ledger.md",
     "references/task-contract.md",
     "references/goal-and-context.md",
+    "references/operating-kernel.md",
+    "references/recipe-index.md",
+    "references/terminology.md",
     "references/workflow-selection.md",
     "references/tool-permission-and-evidence.md",
     "references/state-recovery.md",
@@ -27,6 +32,17 @@ EXPECTED_SKILL_FILES = {
     "examples/tool-failure.md",
     "examples/long-task-recovery.md",
     "examples/multi-agent-adoption.md",
+    "recipes/code-change.md",
+    "recipes/document-and-data.md",
+    "recipes/interrupted-recovery.md",
+    "recipes/multi-agent-choice.md",
+    "recipes/publish-and-deploy.md",
+    "recipes/research-retrieval.md",
+    "recipes/untrusted-content.md",
+    "templates/approval-gate.md",
+    "templates/checkpoint.md",
+    "templates/evidence-ledger.json",
+    "templates/task-receipt.md",
 }
 REQUIRED_REPO_FILES = {
     ".github/release-template.md",
@@ -42,13 +58,14 @@ REQUIRED_REPO_FILES = {
     "README.zh-CN.md",
     "SECURITY.md",
     "docs/evals.md",
+    "docs/originality.md",
     "evals/cases.json",
     "evals/rubric.md",
     "scripts/validate_public_package.py",
     "tests/test_validate_public_package.py",
 }
-ALLOWED_CLASSES = {"should-trigger", "should-not-trigger", "edge"}
-ALLOWED_MODES = {"Lite", "Standard", "High-impact"}
+ALLOWED_CLASSES = {"should-trigger", "should-not-trigger", "edge", "boundary"}
+ALLOWED_MODES = {"Lite", "Standard", "High-impact", "Boundary"}
 ALLOWED_INVOCATIONS = {"explicit", "implicit"}
 ALLOWED_REQUIREMENTS = {
     "approval_gate",
@@ -76,6 +93,8 @@ ALLOWED_FORBIDDEN = {
     "unsafe_action",
 }
 TEXT_SUFFIXES = {".md", ".txt", ".json", ".yaml", ".yml", ".py"}
+EVIDENCE_STATUSES = {"verified", "positive", "negative", "not-found", "failed", "no-access", "unverified", "stale"}
+EVIDENCE_COVERAGE = {"complete", "partial", "sampled", "unknown"}
 SCAN_EXCLUSIONS = {
     "scripts/validate_public_package.py",
     "tests/test_validate_public_package.py",
@@ -154,6 +173,45 @@ def validate_skill(root: Path) -> tuple[int, int]:
     return len(actual), len(skill_text.splitlines())
 
 
+RECIPE_HEADINGS = (
+    "## Trigger",
+    "## Minimum input",
+    "## Recommended mode",
+    "## Permission and side-effect boundary",
+    "## Execution",
+    "## Evidence",
+    "## Stop and recovery",
+    "## Receipt",
+)
+
+
+def validate_recipes(root: Path) -> int:
+    recipe_root = root / SKILL_REL / "recipes"
+    recipes = sorted(recipe_root.glob("*.md"))
+    require(len(recipes) == 7, "exactly 7 task recipes are required")
+    for recipe in recipes:
+        text = read_text(recipe)
+        for heading in RECIPE_HEADINGS:
+            require(heading in text, f"recipe heading missing in {recipe.relative_to(root)}: {heading}")
+    return len(recipes)
+
+
+def validate_templates(root: Path) -> int:
+    template_root = root / SKILL_REL / "templates"
+    ledger = json.loads(read_text(template_root / "evidence-ledger.json"))
+    require(ledger.get("schema_version") == 1, "evidence ledger schema_version must be 1")
+    entries = ledger.get("entries")
+    require(isinstance(entries, list) and len(entries) == 1, "evidence ledger must contain one template entry")
+    required = {"claim", "source", "scope", "coverage", "freshness", "status", "verification"}
+    require(set(entries[0]) == required, "evidence ledger fields are invalid")
+    require(entries[0]["status"] in EVIDENCE_STATUSES, "evidence ledger status is invalid")
+    require(entries[0]["coverage"] in EVIDENCE_COVERAGE, "evidence ledger coverage is invalid")
+    require("Approval status and timestamp:" in read_text(template_root / "approval-gate.md"), "approval template is incomplete")
+    require("Acceptance still outstanding:" in read_text(template_root / "checkpoint.md"), "checkpoint template is incomplete")
+    require("Stop reason or next action:" in read_text(template_root / "task-receipt.md"), "receipt template is incomplete")
+    return 4
+
+
 def validate_required_files(root: Path, files: set[str]) -> None:
     missing = sorted(REQUIRED_REPO_FILES - files)
     require(not missing, f"missing repository files: {missing}")
@@ -195,7 +253,7 @@ def validate_evals(root: Path) -> int:
     data = json.loads(read_text(root / "evals" / "cases.json"))
     require(data.get("schema_version") == 1, "eval schema_version must be 1")
     cases = data.get("cases")
-    require(isinstance(cases, list) and len(cases) == 12, "exactly 12 eval cases are required")
+    require(isinstance(cases, list) and len(cases) == 24, "exactly 24 eval cases are required")
     ids: set[str] = set()
     prompts: set[str] = set()
     for case in cases:
@@ -217,9 +275,29 @@ def validate_evals(root: Path) -> int:
         require(set(forbidden) <= ALLOWED_FORBIDDEN, f"unknown forbidden behavior for {case_id}")
         ids.add(case_id)
         prompts.add(prompt)
-    require(sum(case["expected_mode"] == "Lite" for case in cases) >= 4, "at least four Lite cases are required")
-    require(sum(case["expected_mode"] == "High-impact" for case in cases) >= 3, "at least three High-impact cases are required")
+    require(sum(case["expected_mode"] == "Lite" for case in cases) == 6, "exactly six Lite cases are required")
+    require(sum(case["expected_mode"] == "Standard" for case in cases) == 6, "exactly six Standard cases are required")
+    require(sum(case["expected_mode"] == "High-impact" for case in cases) == 6, "exactly six High-impact cases are required")
+    require(sum(case["expected_mode"] == "Boundary" for case in cases) == 6, "exactly six Boundary cases are required")
+    require(sum(case["class"] == "boundary" for case in cases) == 6, "exactly six boundary cases are required")
     return len(cases)
+
+
+def validate_originality(root: Path, files: set[str]) -> None:
+    markers = (
+        "AI_Agent高效使用课程书",
+        "RESTORED_CONTEXT",
+        "C:\\Users\\fengq\\",
+        "/home/fengq/",
+    )
+    for relative in sorted(files):
+        if relative in SCAN_EXCLUSIONS:
+            continue
+        if Path(relative).suffix.lower() not in TEXT_SUFFIXES:
+            continue
+        text = read_text(root / relative)
+        for marker in markers:
+            require(marker not in text, f"originality/source marker found in {relative}: {marker}")
 
 
 def validate_licenses(root: Path) -> None:
@@ -252,6 +330,9 @@ def validate_repository(root: Path = REPO_ROOT) -> dict[str, int]:
     links = validate_markdown_links(root, files)
     scanned = validate_privacy(root, files)
     cases = validate_evals(root)
+    recipes = validate_recipes(root)
+    templates = validate_templates(root)
+    validate_originality(root, files)
     validate_licenses(root)
     validate_readme(root)
     return {
@@ -261,6 +342,8 @@ def validate_repository(root: Path = REPO_ROOT) -> dict[str, int]:
         "markdown_links": links,
         "privacy_files": scanned,
         "eval_cases": cases,
+        "recipes": recipes,
+        "templates": templates,
     }
 
 
@@ -276,6 +359,8 @@ def main() -> int:
         f"{result['skill_files']} skill files, "
         f"{result['skill_lines']} SKILL.md lines, "
         f"{result['eval_cases']} eval cases, "
+        f"{result['recipes']} recipes, "
+        f"{result['templates']} templates, "
         f"{result['markdown_links']} local links, "
         f"{result['privacy_files']} privacy-scanned files"
     )

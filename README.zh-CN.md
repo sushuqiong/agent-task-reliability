@@ -2,8 +2,8 @@
 
 [English README](README.md)
 
-这是一个平台无关的 Agent Skill，用于让多步骤 AI 任务具备与风险相称的
-任务契约、权限边界、证据语义、检查点、恢复能力和完成前验证。
+这是一个平台无关的 Agent Skill 内核，用于让 Agent 任务具备与风险相称的
+执行模式、权限边界、证据语义、检查点、恢复能力和完成前验证。
 
 ## 30 秒开始
 
@@ -33,6 +33,28 @@ npx skills add sushuqiong/agent-task-reliability --skill agent-task-reliability 
 它不会强迫简单翻译、算术或一步查询走完整流程，也不会因为“可以使用多个
 Agent”就自动增加复杂度。
 
+## 可靠性内核
+
+核心循环是独立于模型厂商和课程材料的通用方法：
+
+`Frame -> Gate -> Act -> Observe -> Reconcile -> Close`
+
+即：界定结果、通过风险与权限门、执行最小动作、读取完整结果、在恢复或重试前核对真实状态，最后用新鲜证据关闭任务。
+
+## 任务配方
+
+按需加载配方，不把所有任务都变成重流程：
+
+- 代码修改、测试与回滚；
+- 文献检索与证据整理；
+- 文档、数据和表格处理；
+- 发布、部署与外部同步；
+- 多 Agent 采用判断；
+- 中断恢复与幂等重试；
+- 不可信内容与提示注入处理。
+
+详见 [配方索引](skill/agent-task-reliability/references/recipe-index.md) 和 [原创性边界](docs/originality.md)。
+
 ## 主要能力
 
 - 七格任务契约和可观察验收标准；
@@ -47,7 +69,7 @@ Agent”就自动增加复杂度。
 
 ## 验证与评测
 
-仓库包含 12 个不含私人数据的公开行为案例、Python 校验器和单元测试。
+仓库包含 24 个不含私人数据的公开行为案例、Python 校验器和单元测试。
 Claude Code 与 Gemini CLI 的公开结果记录在 [docs/evals.md](docs/evals.md)。
 这些结果只表示特定版本和案例下的行为验证，不被包装成因果 benchmark。
 
@@ -58,7 +80,7 @@ python -m unittest discover -s tests -v
 
 ## 隐私和适用边界
 
-公开仓库不包含原始课程 Word、内部知识库、个人任务、账号信息、本机路径、
+公开仓库不包含课程原始文件、内部知识库、个人任务、账号信息、本机路径、
 token、cookie 或认证配置。
 
 该 skill 不能替代法律、临床、金融、安全、科研或合规领域的专业审查。
