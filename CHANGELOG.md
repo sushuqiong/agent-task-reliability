@@ -2,9 +2,9 @@
 
 All notable public changes are recorded here.
 
-## Unreleased
+## 0.3.0 - 2026-08-15
 
-### Planned for v0.3.0
+### Added
 
 - Independent Frame-Gate-Act-Observe-Reconcile-Close reliability kernel.
 - Optional recipes for code, research retrieval, documents/data, publishing,
